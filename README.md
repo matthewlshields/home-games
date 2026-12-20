@@ -4,17 +4,16 @@ Eight games in a single static page. No build, accounts, external assets or inte
 
 ## Proxmox VE
 
-Create an unprivileged Debian 12 or 13 LXC guest with 1 core, 512 MB RAM, 4 GB disk, a LAN bridge (usually vmbr0), and a reserved LAN IP. Enable Start at boot. In the guest console as root on a fresh guest:
+Create an unprivileged Debian 12 or 13 LXC guest with 1 core, 512 MB RAM, 4 GB disk, a LAN bridge (usually vmbr0), and a reserved LAN IP. Enable Start at boot. Copy index.html from the ZIP to /tmp/puzzles.html in the guest using your usual file transfer method. In the guest console as root on a fresh guest:
 
 ```sh
 apt update
-apt install -y nginx curl ca-certificates
-curl -fsSL https://raw.githubusercontent.com/matthewlshields/home-games/main/index.html -o /tmp/puzzles.html
+apt install -y nginx
 install -m 644 /tmp/puzzles.html /var/www/html/index.html
 systemctl enable --now nginx
 hostname -I
 ```
 
-Repeat the curl and install commands for updates. Alternatively copy index.html directly to /var/www/html/index.html with mode 644.
+Repeat the file transfer and install command for updates. Alternatively copy index.html directly to /var/www/html/index.html with mode 644.
 
 Allow TCP 80 only from your home subnet in the guest firewall, deny other inbound web traffic including public IPv6, and leave router port forwarding off. Open http://GUEST-IP/ on home Wi-Fi and add to the phone home screen.
